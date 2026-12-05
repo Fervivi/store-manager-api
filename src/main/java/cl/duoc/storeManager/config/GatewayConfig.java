@@ -32,6 +32,9 @@ public class GatewayConfig {
     @Value("${app.service.products.base-url}")
     private String productsBaseUrl;
 
+    @Value("${app.service.sales.base-url}")
+    private String salesBaseUrl;
+
     @Bean
     public RouterFunction<ServerResponse> domainRoutes() {
         return route("carts_passthrough")
@@ -42,9 +45,9 @@ public class GatewayConfig {
                         .route(path("/api/v1/products/**"), http())
                         .filter(getRoutingFilter(productsBaseUrl))
                         .build())
-                .and(route("carts_health")
-                        .route(path("/api/v1/health"), http())
-                        .filter(getRoutingFilter(cartsBaseUrl))
+                .and(route("sales_passthrough")
+                        .route(path("/api/v1/sales/**"), http())
+                        .filter(getRoutingFilter(salesBaseUrl))
                         .build())
                 .and(route("carts_docs")
                         .route(path("/carts/v3/api-docs"), http())
@@ -55,6 +58,11 @@ public class GatewayConfig {
                         .route(path("/products/v3/api-docs"), http())
                         .before(rewritePath("/products/(?<segment>.*)", "/${segment}"))
                         .filter(getRoutingFilter(productsBaseUrl))
+                        .build())
+                .and(route("sales_docs")
+                        .route(path("/sales/v3/api-docs"), http())
+                        .before(rewritePath("/sales/(?<segment>.*)", "/${segment}"))
+                        .filter(getRoutingFilter(salesBaseUrl))
                         .build());
     }
 

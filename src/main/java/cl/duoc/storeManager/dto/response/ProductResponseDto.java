@@ -24,6 +24,9 @@ public class ProductResponseDto {
     @Schema(description = "Nombre del producto", example = "Teclado mecanico")
     private String nombre;
 
+    @Schema(description = "Codigo SKU del producto", example = "PD-101")
+    private String sku;
+
     @Schema(description = "Descripcion del producto", example = "Teclado mecanico compacto con switches tactiles")
     private String descripcion;
 
