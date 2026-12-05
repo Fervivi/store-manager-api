@@ -30,6 +30,9 @@ public class ProductResponseDto {
     @Schema(description = "Descripcion del producto", example = "Teclado mecanico compacto con switches tactiles")
     private String descripcion;
 
+    @Schema(description = "URL de la imagen del producto", example = "/img/productos/comida-perro.png")
+    private String imagen;
+
     @Schema(description = "Precio unitario del producto", example = "29990")
     private BigDecimal precio;
 

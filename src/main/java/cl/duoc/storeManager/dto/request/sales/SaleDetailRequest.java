@@ -20,6 +20,14 @@ import lombok.NoArgsConstructor;
 @Schema(description = "Detalle de venta enviado a sales-api")
 public class SaleDetailRequest {
 
+    @Schema(description = "Identificador del producto al momento del checkout", example = "1")
+    private Long productId;
+
+    @Schema(
+            description = "URL de la imagen del producto al momento del checkout",
+            example = "/img/productos/comida-perro.png")
+    private String imageUrl;
+
     @Schema(
             description = "Descripción del producto",
             example = "Alimento premium",

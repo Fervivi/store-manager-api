@@ -22,6 +22,14 @@ public class SaleDetailResponse {
     @Schema(description = "Identificador del detalle", example = "1")
     private Long id;
 
+    @Schema(description = "Identificador del producto al momento del checkout", example = "1")
+    private Long productId;
+
+    @Schema(
+            description = "URL de la imagen del producto al momento del checkout",
+            example = "/img/productos/comida-perro.png")
+    private String imageUrl;
+
     @Schema(description = "Descripción del producto", example = "Alimento premium")
     private String description;
 

@@ -38,6 +38,8 @@ public class DtoModelMapper {
 
         List<SaleDetailRequest> details = products.stream()
                 .map(product -> SaleDetailRequest.builder()
+                        .productId(product.getId())
+                        .imageUrl(product.getImagen())
                         .description(product.getNombre())
                         .sku(product.getSku())
                         .quantity(quantities.get(product.getId()))
