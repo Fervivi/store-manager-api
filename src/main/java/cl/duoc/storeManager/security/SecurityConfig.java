@@ -22,13 +22,14 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
-    private static final String[] HEALTH_PATHS = {"/api/v1/health", "/api/v1/health/**"};
-    private static final String PRODUCTS_PATHS = "/api/v1/products/**";
+    private static final String[] PUBLIC_PRODUCT_PATHS = {
+        "/api/v1/store-manager/products/**", "/api/v1/store-manager/validate/product/**"
+    };
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
     @Value("${jwt.public}")
-    private String[] publicPaths;
+    private String[] envConfigPublicPaths;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -36,11 +37,9 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth.dispatcherTypeMatchers(DispatcherType.ERROR)
                         .permitAll()
-                        .requestMatchers(publicPaths)
+                        .requestMatchers(envConfigPublicPaths)
                         .permitAll()
-                        .requestMatchers(HttpMethod.GET, HEALTH_PATHS)
-                        .permitAll()
-                        .requestMatchers(HttpMethod.GET, PRODUCTS_PATHS)
+                        .requestMatchers(HttpMethod.GET, PUBLIC_PRODUCT_PATHS)
                         .permitAll()
                         .anyRequest()
                         .authenticated())

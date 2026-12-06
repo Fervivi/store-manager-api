@@ -29,13 +29,13 @@ public class StoreManagerController implements StoreManagerApi {
     private final StoreManagerService storeManagerService;
 
     @Override
-    @GetMapping("/products/{productId}/validate")
+    @GetMapping("/validate/product/{productId}")
     public ProductResponseDto validateProduct(@PathVariable Long productId) {
         return storeManagerService.validateProduct(productId);
     }
 
     @Override
-    @PostMapping("/sales")
+    @PostMapping("/checkout")
     public ResponseEntity<SaleResponse> checkout(CheckoutRequest request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(storeManagerService.checkout(request));
     }
