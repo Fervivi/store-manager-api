@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/store-manager")
 @RequiredArgsConstructor
 @SecurityRequirement(name = "bearerAuth")
 public class StoreManagerController implements StoreManagerApi {
