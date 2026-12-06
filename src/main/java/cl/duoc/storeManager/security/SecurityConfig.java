@@ -22,8 +22,7 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 @RequiredArgsConstructor
 public class SecurityConfig {
-    private static final String[] HEALTH_PATHS = {"/api/v1/health", "/api/v1/health/**", "/api/v1/store-manager/health"
-    };
+    private static final String[] HEALTH_PATHS = {"/api/v1/health", "/api/v1/health/**"};
     private static final String PRODUCTS_PATHS = "/api/v1/products/**";
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;

@@ -69,18 +69,4 @@ public class StoreManagerService {
 
         return sale;
     }
-
-    public SaleResponse findSale(Long id) {
-        SaleResponse sale = salesClient.findSale(id);
-
-        if (sale == null) {
-            throw new ResourceNotFoundException("Venta no encontrada con ID: " + id);
-        }
-
-        return sale;
-    }
-
-    public List<SaleResponse> findSalesByCustomer(Long customerId) {
-        return salesClient.findSalesByCustomer(customerId);
-    }
 }

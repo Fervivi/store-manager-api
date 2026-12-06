@@ -14,7 +14,6 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
 @SpringBootApplication(exclude = {UserDetailsServiceAutoConfiguration.class})
 @EnableDiscoveryClient
 public class StoreManagerApplication {
-
     public static void main(String[] args) {
         SpringApplication.run(StoreManagerApplication.class, args);
     }
