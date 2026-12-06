@@ -11,13 +11,14 @@ import static org.springframework.cloud.gateway.server.mvc.filter.FilterFunction
 import static org.springframework.cloud.gateway.server.mvc.filter.LoadBalancerFilterFunctions.lb;
 import static org.springframework.cloud.gateway.server.mvc.handler.GatewayRouterFunctions.route;
 import static org.springframework.cloud.gateway.server.mvc.handler.HandlerFunctions.http;
-import static org.springframework.web.servlet.function.RequestPredicates.path;
+import static org.springframework.cloud.gateway.server.mvc.predicate.GatewayRequestPredicates.path;
 
 import java.net.URI;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
 import org.springframework.web.servlet.function.HandlerFilterFunction;
 import org.springframework.web.servlet.function.RouterFunction;
 import org.springframework.web.servlet.function.ServerResponse;
@@ -50,6 +51,26 @@ public class GatewayConfig {
                 .and(route("sales_passthrough")
                         .route(path("/api/v1/store-manager/sales/**"), http())
                         .before(rewritePath("/api/v1/store-manager/(?<segment>.*)", "/api/v1/${segment}"))
+                        .filter(getRoutingFilter(salesBaseUrl))
+                        .build());
+    }
+
+    @Bean
+    @Profile("dev")
+    public RouterFunction<ServerResponse> swaggerDevRoutes() {
+        return route("swagger_products_passthrough")
+                .route(path("/store-manager/api/v1/products/**"), http())
+                .before(rewritePath("/store-manager/(?<segment>.*)", "/${segment}"))
+                .filter(getRoutingFilter(productsBaseUrl))
+                .build()
+                .and(route("swagger_carts_passthrough")
+                        .route(path("/store-manager/api/v1/carts/**"), http())
+                        .before(rewritePath("/store-manager/(?<segment>.*)", "/${segment}"))
+                        .filter(getRoutingFilter(cartsBaseUrl))
+                        .build())
+                .and(route("swagger_sales_passthrough")
+                        .route(path("/store-manager/api/v1/sales/**"), http())
+                        .before(rewritePath("/store-manager/(?<segment>.*)", "/${segment}"))
                         .filter(getRoutingFilter(salesBaseUrl))
                         .build())
                 .and(route("carts_docs")
